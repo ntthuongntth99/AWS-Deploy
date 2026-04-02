@@ -6,6 +6,7 @@ export interface AuthUser {
   User_LastName: string;
   User_Username: string;
   User_Email: string;
+  avatarUrl?: string | null;
 }
 
 // Check session with BE (cookie sent automatically)

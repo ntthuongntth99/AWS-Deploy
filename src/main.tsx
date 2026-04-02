@@ -40,7 +40,7 @@ function App() {
   return (
     <div style={{ minHeight: '100vh', background: '#f5f7fa', fontFamily: 'sans-serif' }}>
       <Header user={user} onLogout={handleLogout} />
-      <UserPage />
+      <UserPage currentUserId={user.UserId} onAvatarUpdate={avatarUrl => setUser(u => u ? { ...u, avatarUrl } : u)} />
     </div>
   );
 }

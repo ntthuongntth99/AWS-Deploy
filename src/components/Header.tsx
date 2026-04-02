@@ -18,7 +18,12 @@ export default function Header({ user, onLogout }: Props) {
         User Management
       </div>
       <div style={styles.userInfo}>
-        <div style={styles.avatar}>{initials}</div>
+        <div style={styles.avatar}>
+          {user.avatarUrl
+            ? <img src={user.avatarUrl} alt="avatar" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+            : initials
+          }
+        </div>
         <span style={styles.name}>{user.User_FirstName} {user.User_LastName}</span>
         <button onClick={onLogout} style={styles.btnLogout}>Logout</button>
       </div>

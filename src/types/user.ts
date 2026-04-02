@@ -6,6 +6,7 @@ export interface User {
   User_LastName: string;
   User_Email: string;
   User_Username: string;
+  avatarUrl?: string | null;
 }
 
 export interface UserPayload {

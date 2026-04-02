@@ -11,7 +11,7 @@ import Pagination from '../components/Pagination';
 type SortCol = 'User_Username' | 'User_FirstName' | 'User_LastName' | 'User_Email';
 const PAGE_SIZE = 10;
 
-export default function UserPage() {
+export default function UserPage({ currentUserId, onAvatarUpdate }: { currentUserId?: number; onAvatarUpdate?: (url: string | null) => void }) {
   const [users, setUsers] = useState<User[]>([]);
   const [editTarget, setEditTarget] = useState<User | null | undefined>(undefined);
   const [modalError, setModalError] = useState('');
@@ -34,13 +34,18 @@ export default function UserPage() {
     setPage(1);
   };
 
-  const handleSave = async (data: UserPayload) => {
+  const handleSave = async (data: UserPayload): Promise<number | void> => {
     try {
       setModalError('');
-      if (editTarget) { await updateUser(editTarget.UserId, data); }
-      else { await createUser(data); }
-      setEditTarget(undefined);
-      load();
+      if (editTarget) {
+        await updateUser(editTarget.UserId, data);
+        load();
+        return editTarget.UserId;
+      } else {
+        const result = await createUser(data);
+        load();
+        return result.UserId;
+      }
     } catch (err) {
       const msg = axios.isAxiosError(err) ? err.response?.data?.error ?? 'Failed to save user.' : 'Failed to save user.';
       setModalError(msg);
@@ -104,7 +109,9 @@ export default function UserPage() {
 
       {editTarget !== undefined && (
         <UserModal user={editTarget} onClose={() => setEditTarget(undefined)}
-          onSave={handleSave} serverError={modalError} />
+          onSave={handleSave} serverError={modalError}
+          onAvatarChange={(userId, url) => { if (userId === currentUserId) onAvatarUpdate?.(url); load(); }}
+        />
       )}
     </div>
   );

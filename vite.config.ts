@@ -39,6 +39,11 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: false,
         },
+        '/uploads': {
+          target: `https://${beHost}:${bePort}`,
+          changeOrigin: true,
+          secure: false,
+        },
       },
     },
   };

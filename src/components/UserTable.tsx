@@ -24,7 +24,7 @@ export default function UserTable({ users, onEdit, onDelete, sortCol, sortDir, o
       <table style={styles.table}>
         <thead>
           <tr>
-            <th style={{ ...styles.th, width: 50 }}>#</th>
+            <th style={{ ...styles.th, width: 70 }}>#</th>
             <th style={{ ...styles.th, width: 150, cursor: 'pointer', userSelect: 'none' }} onClick={() => onSort('User_Username')}>
               Username {sortCol === 'User_Username' ? (sortDir === 'asc' ? '▲' : '▼') : '⇅'}
             </th>
@@ -52,7 +52,17 @@ export default function UserTable({ users, onEdit, onDelete, sortCol, sortDir, o
               onMouseEnter={e => (e.currentTarget.style.background = '#eef2ff')}
               onMouseLeave={e => (e.currentTarget.style.background = i % 2 === 0 ? '#fff' : '#f8faff')}
             >
-              <td style={{ ...styles.td, color: '#94a3b8', textAlign: 'center' }}>{i + 1}</td>
+              <td style={{ ...styles.td, textAlign: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                  {u.avatarUrl
+                    ? <img src={u.avatarUrl} alt="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #e2e8f0' }} />
+                    : <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#eef2ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#667eea" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                      </div>
+                  }
+                  <span style={{ color: '#94a3b8', fontSize: 13 }}>{i + 1}</span>
+                </div>
+              </td>
               {COLS.map(c => <td key={c.key} style={styles.td}>{u[c.key]}</td>)}
               <td style={styles.td} onClick={e => e.stopPropagation()}>
                 <button
