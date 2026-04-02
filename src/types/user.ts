@@ -1,0 +1,18 @@
+// File: user.ts
+
+export interface User {
+  UserId: number;
+  User_FirstName: string;
+  User_LastName: string;
+  User_Email: string;
+  User_Username: string;
+}
+
+export interface UserPayload {
+  User_FirstName: string;
+  User_LastName: string;
+  User_Email: string;
+  User_Username: string;
+  password?: string;
+  oldPassword?: string;
+}
