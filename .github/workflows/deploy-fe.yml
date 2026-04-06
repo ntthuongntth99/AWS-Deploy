@@ -19,16 +19,18 @@ jobs:
 
     - name: Install dependencies
       run: npm install
+      working-directory: FE
 
     - name: Build project (Vite)
       run: npm run build
+      working-directory: FE
 
     # Generate artifact 
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
         name: fe-build
-        path: dist/
+        path: FE/dist/
 
   deploy:
     needs: build
