@@ -23,7 +23,7 @@ jobs:
     - name: Build project (Vite)
       run: npm run build
 
-    # ✅ Generate artifact (QUAN TRỌNG)
+    # Generate artifact 
     - name: Upload artifact
       uses: actions/upload-artifact@v3
       with:
